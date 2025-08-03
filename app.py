@@ -39,8 +39,10 @@ def init_db():
 
 @app.route("/")
 def index():
-    return "<h2>Server is running. Go to <a href='/leaderboard'>/leaderboard</a> to view top scores.</h2>"
-
+    db = get_db()
+    cur = db.execute("SELECT username, score, timestamp FROM scores ORDER BY score DESC LIMIT 10")
+    rows = cur.fetchall()
+    return render_template("leaderboard.html", scores=rows)
 @app.route("/submit_score", methods=["POST"])
 def submit_score():
     data = request.get_json()

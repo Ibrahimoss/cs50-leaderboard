@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+    <style>
+        body { font-family: Arial; background: #111; color: #eee; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1em; }
+        th, td { padding: 10px; border-bottom: 1px solid #444; }
+        th { background-color: #222; }
+        tr:hover { background-color: #333; }
+
+        
+    body {
+        font-family: Arial;
+        background: #111;
+        color: #eee;
+        padding: 20px;
+        text-align: center; /* Centers headings and block-level elements */
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1em;
+        text-align: center; /* ⬅ Center table text */
+    }
+    th, td {
+        padding: 10px;
+        border-bottom: 1px solid #444;
+        vertical-align: middle; /* ⬅ Vertically center */
+    }
+    th {
+        background-color: #222;
+    }
+    tr:hover {
+        background-color: #333;
+    }
+
+
+    </style>
+</head>
+<body>
+    <h1>🏆 Leaderboard</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Username</th>
+                <th>Score</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in scores %}
+<tr>
+    <td>{{ loop.index }}</td>  {# loop.index = 1-based index #}
+    <td>{{ row['username'] }}</td>
+    <td>{{ row['score'] }}</td>
+    <td>{{ row['timestamp'][:19].replace('T', ' ') }}</td>
+</tr>
+{% endfor %}
+
+        </tbody>
+    </table>
+</body>
+</html>
